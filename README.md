@@ -1,5 +1,7 @@
 # Hotel Management Studio
 
+> **Academic project:** Developed as a coursework project to practice C#, Windows Forms, PostgreSQL, and desktop database workflows. It is a learning demonstration, not software intended to run a real hotel's operations.
+
 Hotel Management Studio is a Windows desktop application for managing a small
 hotel's room availability, guest check-ins, check-outs, and booking history. It
 provides a graphical interface built with Windows Forms and stores its data in
@@ -100,12 +102,15 @@ That file is ignored by Git and is not the PostgreSQL data store.
 
 ## Requirements
 
-- Windows
+- A Windows computer
 - Visual Studio with the **.NET desktop development** workload, or compatible
-  MSBuild tools
-- The .NET Framework 4.7.2 Developer Pack / targeting pack
-- PostgreSQL server
-- Network access from the application to that PostgreSQL server
+  MSBuild tools, plus NuGet package restore access for Npgsql
+- .NET Framework 4.7.2 runtime and Developer Pack / targeting pack
+- A running PostgreSQL server reachable from the application
+- A PostgreSQL database and role allowed to create the application's tables
+  and read and update their records
+- `HOTEL_DATABASE_CONNECTION_STRING` configured in the environment used to
+  launch the application
 
 ## Setup and run
 
@@ -155,19 +160,28 @@ That file is ignored by Git and is not the PostgreSQL data store.
   declarations.
 - `App.config` - .NET Framework runtime configuration.
 
-## Data handling and limitations
+## Security, data handling, and limitations
 
 - Guest names, phone numbers, and CNIC values are stored in the configured
-  PostgreSQL database. Use an appropriately secured database and restrict
-  access to it.
+  PostgreSQL database. For this academic project, use fictional test data
+  rather than real guest personal information, and protect database backups.
+- Keep `HOTEL_DATABASE_CONNECTION_STRING` and its password out of source files
+  and version control. The example connection string in this README is a
+  template only; replace it with local credentials.
+- Use a dedicated PostgreSQL role with only the permissions the application
+  needs, and restrict network access to the database. Avoid using a
+  superuser account outside a local demonstration.
+- Database values are parameterized and check-in/check-out updates use
+  transactions, but these measures do not replace user authentication or
+  access control.
 - The application has no user sign-in, role management, or access-control
   interface.
 - Billing is a basic room-rate calculation; there is no payment processing,
   tax, discount, or additional-service accounting.
 - The starter room inventory is defined in the application code. Existing
   room records are not overwritten when the application starts.
-- This project is a desktop front-desk utility, not a multi-property, web, or
-  cloud-hosted hotel platform.
+- This is **coursework only**: it is a desktop demonstration, not a
+  production-ready, multi-property, web, or cloud-hosted hotel platform.
 
 ## Troubleshooting
 
